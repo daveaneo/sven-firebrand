@@ -1,0 +1,43 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "~/site.config";
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  heading = "Got a list of things that need fixing?",
+  subheading = "Tell us what you need. We'll send a fair quote — usually within a business day.",
+} = Astro.props;
+---
+
+<section class="container-page py-16">
+  <div
+    class="overflow-hidden rounded-card bg-gradient-to-br from-brand-700 to-brand-900 p-10 text-white shadow-xl md:p-14"
+  >
+    <div class="grid items-center gap-8 md:grid-cols-3">
+      <div class="md:col-span-2">
+        <h2 class="font-display text-3xl font-bold md:text-4xl">{heading}</h2>
+        <p class="mt-3 text-brand-50/90">{subheading}</p>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <a
+          href="/contact"
+          class="inline-flex w-fit items-center gap-2 rounded-md bg-white px-5 py-3 text-base font-semibold text-brand-800 shadow-sm transition-colors hover:bg-ink-100"
+        >
+          Get a free quote
+          <Icon name="lucide:arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href={site.contact.phoneHref}
+          class="inline-flex w-fit items-center gap-2 rounded-md border border-white/30 px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          <Icon name="lucide:phone" class="h-4 w-4" />
+          {site.contact.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

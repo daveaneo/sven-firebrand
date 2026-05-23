@@ -1,0 +1,84 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "~/site.config";
+
+const trustPoints = [
+  { icon: "lucide:shield-check", label: "Licensed & insured" },
+  { icon: "lucide:clock", label: "Same-week scheduling" },
+  { icon: "lucide:star", label: "5-star local reviews" },
+];
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-50 via-ink-50 to-ink-50"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,_var(--color-brand-100),_transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page grid items-center gap-12 py-20 md:grid-cols-5 md:py-28">
+    <div class="md:col-span-3">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700"
+      >
+        <Icon name="lucide:map-pin" class="h-3.5 w-3.5" />
+        Serving {site.serviceArea.region}
+      </div>
+
+      <h1
+        class="mt-5 text-4xl font-extrabold leading-[1.05] text-ink-900 sm:text-5xl md:text-6xl"
+      >
+        Handyman work
+        <span class="text-brand-600">done right</span>
+        — the first time.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-600">
+        {site.shortDescription}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 rounded-md bg-brand-600 px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
+        >
+          Request a free quote
+          <Icon name="lucide:arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href={site.contact.phoneHref}
+          class="inline-flex items-center gap-2 rounded-md border border-ink-300 bg-white px-5 py-3 text-base font-semibold text-ink-800 shadow-sm transition-colors hover:bg-ink-100"
+        >
+          <Icon name="lucide:phone" class="h-4 w-4" />
+          {site.contact.phone}
+        </a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-700">
+        {
+          trustPoints.map((t) => (
+            <li class="flex items-center gap-2">
+              <Icon name={t.icon} class="h-4 w-4 text-brand-600" />
+              {t.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="md:col-span-2">
+      <div
+        class="aspect-[4/5] w-full rounded-card border border-ink-200 bg-gradient-to-br from-ink-100 to-brand-100 shadow-xl"
+      >
+        {/* TODO: replace with hero image (job-site photo or branded illustration) */}
+        <div class="flex h-full items-center justify-center text-sm text-ink-500">
+          Hero image placeholder
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

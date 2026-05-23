@@ -1,0 +1,66 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "~/site.config";
+
+const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-ink-200/60 bg-ink-50/80 backdrop-blur-md"
+>
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="/" class="flex items-center gap-2 font-display text-lg font-bold text-ink-900">
+      <span
+        class="grid h-9 w-9 place-items-center rounded-lg bg-brand-500 text-ink-50"
+      >
+        <Icon name="lucide:wrench" class="h-5 w-5" />
+      </span>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex">
+      {
+        nav.map((item) => {
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                active
+                  ? "text-brand-700"
+                  : "text-ink-700 hover:bg-ink-100 hover:text-ink-900",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.contact.phoneHref}
+        class="hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 sm:flex"
+      >
+        <Icon name="lucide:phone" class="h-4 w-4" />
+        {site.contact.phone}
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2 rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+      >
+        Get a quote
+        <Icon name="lucide:arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</header>

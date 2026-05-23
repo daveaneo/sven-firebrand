@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Hero from "~/components/Hero.astro";
+import ServiceCard from "~/components/ServiceCard.astro";
+import TestimonialCard from "~/components/TestimonialCard.astro";
+import CtaBanner from "~/components/CtaBanner.astro";
+
+const allServices = await getCollection("services");
+const featured = allServices
+  .filter((s) => s.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const testimonials = await getCollection("testimonials");
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section class="container-page py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">
+        What we do
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-bold text-ink-900 sm:text-4xl">
+        One call for the whole list
+      </h2>
+      <p class="mt-4 text-ink-600">
+        Skilled across trades so you don't need three different contractors for
+        three different jobs.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        featured.map((s) => (
+          <ServiceCard
+            title={s.data.title}
+            summary={s.data.summary}
+            icon={s.data.icon}
+            href={`/services/${s.id}`}
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="/services"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-800"
+      >
+        See all services →
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-ink-100/40 py-20">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">
+          Why us
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-ink-900 sm:text-4xl">
+          What homeowners tell us they wanted
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          testimonials.map((t) => (
+            <TestimonialCard
+              name={t.data.name}
+              location={t.data.location}
+              rating={t.data.rating}
+              quote={t.data.quote}
+              project={t.data.project}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import CtaBanner from "~/components/CtaBanner.astro";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services");
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+
+<BaseLayout title={service.data.title} description={service.data.summary}>
+  <article class="container-page py-16">
+    <a
+      href="/services"
+      class="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-800"
+    >
+      <Icon name="lucide:arrow-left" class="h-4 w-4" />
+      All services
+    </a>
+
+    <div class="mt-6 flex items-start gap-5">
+      <span
+        class="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600"
+      >
+        <Icon name={service.data.icon} class="h-7 w-7" />
+      </span>
+      <div>
+        <h1 class="font-display text-4xl font-bold text-ink-900 sm:text-5xl">
+          {service.data.title}
+        </h1>
+        <p class="mt-2 max-w-2xl text-lg text-ink-600">{service.data.summary}</p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-12 md:grid-cols-3">
+      <div class="prose prose-ink max-w-none md:col-span-2">
+        <Content />
+      </div>
+
+      {
+        service.data.bullets.length > 0 && (
+          <aside class="rounded-card border border-ink-200 bg-white p-6 shadow-sm">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-brand-700">
+              What's included
+            </h2>
+            <ul class="mt-4 space-y-3 text-sm text-ink-700">
+              {service.data.bullets.map((b) => (
+                <li class="flex items-start gap-2">
+                  <Icon
+                    name="lucide:check"
+                    class="mt-0.5 h-4 w-4 shrink-0 text-brand-600"
+                  />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            {service.data.startingPrice && (
+              <p class="mt-6 text-sm text-ink-600">
+                Starting at{" "}
+                <span class="font-semibold text-ink-900">
+                  {service.data.startingPrice}
+                </span>
+              </p>
+            )}
+          </aside>
+        )
+      }
+    </div>
+  </article>
+
+  <CtaBanner />
+</BaseLayout>

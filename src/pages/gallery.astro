@@ -1,0 +1,41 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import CtaBanner from "~/components/CtaBanner.astro";
+
+/* TODO: wire up real project photos once provided.
+ * Suggested approach: put images in src/assets/gallery/ and use
+ * Astro's <Image /> component for automatic optimization. */
+const placeholders = Array.from({ length: 9 }).map((_, i) => ({
+  alt: `Project ${i + 1}`,
+}));
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Recent projects from across the Wasatch Front."
+>
+  <section class="container-page py-16">
+    <div class="mx-auto max-w-2xl text-center">
+      <h1 class="font-display text-4xl font-bold text-ink-900 sm:text-5xl">
+        Recent work
+      </h1>
+      <p class="mt-4 text-lg text-ink-600">
+        A few before-and-afters from around the Wasatch Front.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+      {
+        placeholders.map((p) => (
+          <div
+            class="aspect-square rounded-card border border-ink-200 bg-gradient-to-br from-ink-100 to-brand-100"
+            role="img"
+            aria-label={p.alt}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
